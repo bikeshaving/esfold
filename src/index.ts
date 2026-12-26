@@ -964,11 +964,10 @@ function paramsGroup(
   // The return type is part of the signature: an overflow inside it is fixed
   // by breaking the parameters, not the type.
   const reach = node.returnType?.range[1];
-  const huggable = params.filter(isHuggable);
-  if (
-    huggable.length === 1 &&
-    (huggable[0] === params[0] || huggable[0] === params[params.length - 1])
-  ) {
+  // Only a lone pattern hugs. Beside other parameters, a hug keeps the list
+  // from breaking, and the overflow lands inside a later parameter instead:
+  // `every = 5 *\n  60 *\n  SECOND)`.
+  if (params.length === 1 && isHuggable(params[0]!)) {
     return {
       node,
       gaps,
@@ -976,7 +975,7 @@ function paramsGroup(
       reach,
       kind: 'params',
       addable: false,
-      hug: huggable[0].range
+      hug: params[0]!.range
     };
   }
   return { node, gaps, range, reach, kind: 'params', items: params };

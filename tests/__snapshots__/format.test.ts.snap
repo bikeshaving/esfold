@@ -548,6 +548,19 @@ exports[`groups > trailing-comma-group-breaks-after-the-trailing-comma 1`] = `co
 exports[`groups > unbreakable-long-string-is-left-entirely-alone 1`] = `const s = 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx';
 `;
 
+exports[`hugging > a-destructured-parameter-beside-others-does-not-hug 1`] = `function watchStats(
+  {document}: Watched,
+  directory: string,
+  every = 5 * 60 * SECOND
+): () => void {
+  return () => {};
+}
+
+function start({document, store}: Options): void {
+  return;
+}
+`;
+
 exports[`hugging > a-test-call-keeps-its-title-and-callback-together 1`] = `it("should call previous remove handler when replacing an event listener", () => {
   run();
 });
