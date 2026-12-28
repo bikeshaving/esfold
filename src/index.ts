@@ -2858,6 +2858,26 @@ function format(
       return measureLine(prefixTo(vl, headEnd), tabWidth) > maxWidth;
     };
 
+    // A hug puts the call's tail on the hugged item's closing line, so the
+    // hugged item breaks before anything in that tail. Breaking the tail
+    // first spends a break on a line the hug might have fixed:
+    // `f([\n  a,\n  b\n], c +\n  d)` where `f([\n  a,\n  b\n], c + d)` fits.
+    const huggedFirst = (group: Group): Group | undefined => {
+      const at = groupRange(group)[0];
+      for (const holder of groupsOnLine(vl)) {
+        const hug = holder.hug;
+        if (!hug || holder === group || hugFails(holder)) continue;
+        if (at < hug[1] || at >= groupRange(holder)[1]) continue;
+        const target = onThisLine.find(
+          (candidate) =>
+            candidate.node.range[0] === hug[0] &&
+            candidate.node.range[1] === hug[1],
+        );
+        if (target) return target;
+      }
+      return undefined;
+    };
+
     const onThisLine = [...groupsOnLine(vl)].filter(
       (group) =>
         (group.addable !== false || hugFails(group)) &&
@@ -2948,7 +2968,7 @@ function format(
       cursor++;
       continue;
     }
-    breakGroup(chosen, 'overWidth');
+    breakGroup(huggedFirst(chosen) ?? chosen, 'overWidth');
   }
 
   // Children never share a line with a tag that spans several: `>{x}` after

@@ -779,6 +779,22 @@ exports[`join > a-hug-whose-head-does-not-fit-breaks-every-argument 1`] = `funct
 exports[`join > a-hugged-arrow-joins-with-the-call-close-paren 1`] = `items.map((item) => compute(item));
 `;
 
+exports[`join > a-hugged-item-breaks-before-the-tail-after-it 1`] = `function f() {
+	if (a) {
+		if (b) {
+			if (c) {
+				if (d) {
+					return fixer.replaceTextRange([
+						previous.range[1],
+						first.range[0]
+					], before + after);
+				}
+			}
+		}
+	}
+}
+`;
+
 exports[`join > a-kept-break-inside-brackets-never-moves-out 1`] = `function f() {
 	const columnEntries = Object.entries(fieldsMeta)
 		.filter(([, field]) => field && "schema" in field) as Array<[
