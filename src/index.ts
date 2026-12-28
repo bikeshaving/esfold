@@ -639,6 +639,12 @@ function isHuggable(node: Node): boolean {
   return false;
 }
 
+function isMultilineTemplate(sourceCode: Source, node: Node): boolean {
+  const template = node.type === 'TaggedTemplateExpression' ? node.quasi : node;
+  if (template.type !== 'TemplateLiteral') return false;
+  return sourceCode.getText(template).includes('\n');
+}
+
 // The break after an arrow's `=>`, for bodies that can use the line it opens.
 // A member path gains nothing there, so it lets the call break instead.
 function arrowBodyGroup(
@@ -682,6 +688,21 @@ function callGroup(
   const last = args[args.length - 1];
   const trailingFunction = last.type === 'FunctionExpression' ||
     last.type === 'ArrowFunctionExpression';
+
+  // A lone template that spans lines hugs, as Prettier has it: the template's
+  // lines are content, so breaking the call only strands its closing
+  // backtick between `(` and `)`. Keyed on a newline inside the template,
+  // which no fix ever adds or removes, so it cannot feed back on itself.
+  if (args.length === 1 && isMultilineTemplate(sourceCode, args[0]!)) {
+    return {
+      node,
+      gaps,
+      range,
+      items: args,
+      addable: false,
+      hug: args[0]!.range
+    };
+  }
 
   // With exactly one huggable argument first or last, the call never breaks at
   // the call level — the hug target's own group absorbs the break.

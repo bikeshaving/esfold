@@ -561,6 +561,19 @@ function start({document, store}: Options): void {
 }
 `;
 
+exports[`hugging > a-lone-multi-line-template-argument-hugs 1`] = `const html = await renderer.render(jsx\`
+  <div>
+  </div>
+\`);
+
+const page = render(
+  a,
+  jsx\`
+  <p>
+\`
+);
+`;
+
 exports[`hugging > a-test-call-keeps-its-title-and-callback-together 1`] = `it("should call previous remove handler when replacing an event listener", () => {
   run();
 });
@@ -663,6 +676,12 @@ const other = [
   gammaValue,
   deltaValue
 ];
+`;
+
+exports[`join > a-broken-call-around-a-lone-template-rejoins 1`] = `const html = await renderer.render(jsx\`
+  <div>
+  </div>
+\`);
 `;
 
 exports[`join > a-broken-call-with-a-broken-trailing-arrow-is-joined 1`] = `foo(a, (x) => bar(x));
